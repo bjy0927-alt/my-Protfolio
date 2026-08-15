@@ -1,0 +1,270 @@
+:root {
+  --color-bg: #f5f1ea;
+  --color-bg-muted: #efe9df;
+  --color-text: #33302c;
+  --color-text-soft: #6b6459;
+  --color-accent: #8a7861;
+  --color-border: #ded5c6;
+
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+    "Noto Sans KR", "Malgun Gothic", sans-serif;
+
+  --container-width: 720px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Page layout */
+
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  min-width: 0;
+}
+
+/* Sidebar */
+
+.sidebar {
+  background-color: var(--color-bg-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar-inner {
+  padding: 32px 24px;
+}
+
+.sidebar-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.sidebar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sidebar-list li {
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  background-color: var(--color-bg);
+}
+
+/* Hero */
+
+.hero {
+  padding: 96px 0 64px;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  margin: 0 0 12px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.hero-name {
+  margin: 0 0 8px;
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.15rem);
+  color: var(--color-text-soft);
+}
+
+/* Sections */
+
+.section {
+  padding: 56px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.section-muted {
+  background-color: var(--color-bg-muted);
+}
+
+.section-title {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.section-lead {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-text);
+  max-width: 56ch;
+}
+
+.company-name {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* Tags */
+
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.tag {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* Contact */
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+}
+
+.contact-value {
+  font-size: 1.05rem;
+  color: var(--color-text);
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  word-break: break-word;
+}
+
+.contact-value:hover,
+.contact-value:focus-visible {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Footer */
+
+.footer {
+  padding: 32px 0 48px;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-soft);
+}
+
+/* Larger screens */
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 128px 0 88px;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .contact-list li {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 900px) {
+  .page {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .sidebar-inner {
+    position: sticky;
+    top: 0;
+    padding: 48px 28px;
+  }
+
+  .sidebar-list {
+    flex-direction: column;
+  }
+
+  .sidebar-list li {
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .content {
+    flex: 1;
+  }
+}
